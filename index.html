@@ -2,154 +2,814 @@
 <html lang="pt-br">
 
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet">
-    <title>Flávia Fantim - Advogada Previdenciário</title>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <title>Maressa Hadassa - Advogada | Família & Previdenciário</title>
+
+  <style>
+    /* ───────────────────────────────────────────
+       RESET & VARIABLES
+    ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --wine:    #7B1A2E;
+      --wine-dk: #5A1220;
+      --gold:    #C9A84C;
+      --gold-lt: #E2C97E;
+      --cream:   #FAF6F0;
+      --gray:    #4A4A4A;
+      --gray-lt: #F0EBE3;
+      --white:   #FFFFFF;
+      --green:   #2E7D32;
+      --green-lt:#43A047;
+
+      --ff-head: 'Cormorant Garamond', serif;
+      --ff-body: 'Lato', sans-serif;
+
+      --shadow: 0 4px 24px rgba(0,0,0,.12);
+      --radius: 4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--cream);
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ───────────────────────────────────────────
+       HERO
+    ─────────────────────────────────────────── */
+    header.hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 24px 80px;
+      overflow: hidden;
+      background: var(--wine-dk);
+    }
+
+    /* subtle diagonal split */
+    header.hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(91,18,32,.95) 50%, rgba(123,26,46,.85) 100%);
+      z-index: 1;
+    }
+
+    /* decorative gold line top */
+    header.hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      z-index: 3;
+    }
+
+    header.hero > * { position: relative; z-index: 2; }
+
+    .hero-logo {
+      width: 250px;
+      margin-bottom: auto;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,.4));
+      animation: fadeDown .8s ease both;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--ff-body);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 6px 20px;
+      border-radius: 40px;
+      margin-bottom: 28px;
+      animation: fadeDown .8s .1s ease both;
+      opacity: 0;
+    }
+
+    .hero h1 {
+      font-family: var(--ff-head);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      max-width: 760px;
+      margin: 0 auto 16px;
+      animation: fadeDown .8s .2s ease both;
+      opacity: 0;
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.75);
+      max-width: 520px;
+      margin: 0 auto 48px;
+      font-weight: 300;
+      animation: fadeDown .8s .35s ease both;
+      opacity: 0;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-family: var(--ff-body);
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 18px 44px;
+      border-radius: 60px;
+      border: none;
+      cursor: pointer;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 6px 20px rgba(46,125,50,.4);
+      animation: fadeDown .8s .5s ease both;
+      opacity: 0;
+    }
+
+    .btn-cta:hover {
+      background: var(--green-lt);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(46,125,50,.45);
+    }
+
+    .hero-credencial {
+      margin-top: 56px;
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      animation: fadeDown .8s .65s ease both;
+      opacity: 0;
+    }
+
+    .credencial-item {
+      text-align: center;
+    }
+
+    .credencial-item strong {
+      display: block;
+      font-family: var(--ff-head);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .credencial-item span {
+      font-size: .75rem;
+      color: rgba(255,255,255,.6);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .credencial-divider {
+      width: 1px;
+      background: rgba(255,255,255,.2);
+      align-self: stretch;
+    }
+
+    /* ───────────────────────────────────────────
+       SECTION SHARED
+    ─────────────────────────────────────────── */
+    section { padding: 100px 24px; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-title .eyebrow {
+      display: block;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 {
+      font-family: var(--ff-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--wine);
+      line-height: 1.2;
+    }
+
+    .section-title p {
+      margin-top: 14px;
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ───────────────────────────────────────────
+       AREAS DE ATUAÇÃO
+    ─────────────────────────────────────────── */
+    .section-areas {
+      background: var(--white);
+    }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .area-block {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 40px 36px;
+      border-top: 3px solid var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .area-block-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .area-icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--wine);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .area-icon-circle svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .area-block-title h3 {
+      font-family: var(--ff-head);
+      font-size: 1.4rem;
+      color: var(--wine);
+      font-weight: 700;
+    }
+
+    .area-services {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .area-services li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .9rem;
+      color: var(--gray);
+    }
+
+    .area-services li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    /* ───────────────────────────────────────────
+       SOBRE A DRA.
+    ─────────────────────────────────────────── */
+    .section-sobre {
+      background: var(--wine);
+    }
+
+    .sobre-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .sobre-img-wrap {
+      position: relative;
+    }
+
+    .sobre-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -12px -12px 12px 12px;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      opacity: .5;
+    }
+
+    .sobre-img-wrap img {
+      width: 100%;
+      border-radius: 6px;
+      display: block;
+      position: relative;
+      z-index: 1;
+      filter: grayscale(10%);
+    }
+
+    .sobre-text .eyebrow {
+      display: block;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .sobre-text h2 {
+      font-family: var(--ff-head);
+      font-size: 2.6rem;
+      color: var(--white);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .sobre-oab {
+      font-size: .8rem;
+      color: rgba(255,255,255,.5);
+      letter-spacing: .1em;
+      margin-bottom: 28px;
+    }
+
+    .sobre-text p {
+      color: rgba(255,255,255,.8);
+      font-size: .95rem;
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    .sobre-text .btn-cta {
+      margin-top: 12px;
+    }
+
+    /* ───────────────────────────────────────────
+       DEPOIMENTOS
+    ─────────────────────────────────────────── */
+    .section-depoimentos {
+      background: var(--gray-lt);
+    }
+
+    .depo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .depo-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .depo-card::before {
+      content: '"';
+      font-family: var(--ff-head);
+      font-size: 6rem;
+      color: var(--gold);
+      opacity: .25;
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      line-height: 1;
+    }
+
+    .depo-card p {
+      font-size: .9rem;
+      color: var(--gray);
+      font-style: italic;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .depo-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .depo-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--wine);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-head);
+      font-size: 1.1rem;
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .depo-author-info strong {
+      display: block;
+      font-size: .85rem;
+      color: var(--wine);
+      font-weight: 700;
+    }
+
+    .depo-author-info span {
+      font-size: .75rem;
+      color: #999;
+    }
+
+    /* ───────────────────────────────────────────
+       FOOTER
+    ─────────────────────────────────────────── */
+    footer {
+      background: #2A0A12;
+      padding: 60px 24px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 100px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-logo img {
+      width: 250px;
+      display: block;
+      opacity: .9;
+      margin-bottom: 0;
+      
+    }
+
+    .footer-logo p {
+      font-size: .75rem;
+      color: rgba(255,255,255,.35);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .footer-contatos h3 {
+      font-family: var(--ff-head);
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .footer-contatos ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-contatos li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.7);
+      font-size: .9rem;
+    }
+
+    .footer-contatos li svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+    }
+
+    .footer-social a:hover { background: var(--wine); }
+
+    .footer-social svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: rgba(255,255,255,.8);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 20px 24px 0;
+      background: #2A0A12;
+      color: rgba(255,255,255,.25);
+      font-size: .75rem;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+
+    /* ───────────────────────────────────────────
+       ANIMATIONS
+    ─────────────────────────────────────────── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ───────────────────────────────────────────
+       RESPONSIVE
+    ─────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .areas-grid { grid-template-columns: 1fr; }
+      .sobre-inner { grid-template-columns: 1fr; }
+      .sobre-img-wrap { max-width: 320px; margin: 0 auto; }
+      .depo-grid { grid-template-columns: 1fr; }
+      footer { gap: 48px; }
+      .hero-credencial { gap: 24px; }
+    }
+  </style>
 </head>
 
 <body>
-    <div class="wrapper">
-        <header>
-            <img class="img-logo" src="./assets/logo-img.png" alt="logo-image">
-            <p>Dificuldades com INSS? <b>Te ajudamos a conquistar o melhor benefício no INSS!</b></p>
-            <button><a class="link-contact" href="https://contate.me/flavia-advogada2">Falar com advogado especialista
-                    agora</a></button></button>
-        </header>
 
-        <section class="section-assuntos">
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <header class="hero">
 
-            <h1>Assuntos em que podemos lhe ajudar</h1>
+    <!-- Troque pelo caminho da sua logo -->
+    <img class="hero-logo" src="./assets/logoMaressa.png" alt="Maressa Hadassa Advogada" />
 
-            <div class="container-assuntos">
-                <div class="assuntos">
-                    <div class="img-assunto">
-                        <img src="./assets/aposentadoria.png" alt="img-aposentadoria" />
-                    </div>
+    <span class="hero-badge">OAB/DF 86.333 · Família &amp; Previdenciário</span>
 
-                    <p>Aposentadorias</p>
+    <h1>Proteja o que <em>mais importa</em><br>para você e sua família</h1>
 
-                </div>
-                <div class="assuntos">
-                    <div class="img-assunto">
-                        <img src="./assets/beneficios.png" alt="img-beneficios" />
-                    </div>
-                    <p>Benefícios Assistenciais ao Idoso e Deficiente (BCP - LOAS)</p>
+    <p class="hero-sub">
+      Assessoria jurídica especializada em Direito de Família e Previdenciário.<br>
+      Seus direitos defendidos com dedicação e excelência.
+    </p>
 
-                </div>
-                <div class="assuntos">
-                    <div class="img-assunto">
-                        <img src="./assets/auxilio-doenca.png" alt="img-auxilio-doença" />
-                    </div>
-                    <p>Auxílio doença e acidente</p>
+    <a class="btn-cta" href="https://contate.me/flavia-advogada2">
+      Falar com advogada especialista agora
+    </a>
 
-                </div>
-                <div class="assuntos">
-                    <div class="img-assunto">
-                        <img src="./assets/pensao-morte.png" alt="pensao-morte" />
-                    </div>
-                    <p>Pensão por morte</p>
-
-                </div>
-            </div>
-
-            <div class="container-assuntos">
-                <div class="assuntos">
-                    <div class="img-assunto">
-                        <img src="./assets/auxilio-reclusao.png" alt="auxilio-reclusao" />
-                    </div>
-                    <p>Auxílio reclusão</p>
-
-                </div>
-                <div class="assuntos">
-                    <div class="img-assunto">
-                        <img src="./assets/revisao-aposentadoria.png" alt="img-revisao-aposentadoria" />
-                    </div>
-                    <p>Revisões de aposentadorias</p>
-
-                </div>
-                <div class="assuntos">
-                    <div class="img-assunto">
-                        <img src="./assets/planejmaneto-social.png" alt="img-planejamento-social" />
-                    </div>
-                    <p>Planejamento previdenciário</p>
-
-                </div>
-                <div class="assuntos">
-                    <div class="img-assunto">
-                        <img src="./assets/Mandado-seguranca.png"
-                            alt="img-mandado-segurança-processo-administrativo-inss" />
-                    </div>
-                    <p>Mandado de segurança para destravar processo administrativo no INSS</p>
-
-                </div>
-
-            </div>
-
-            <!-- <div class="container-assuntos-button">
-                <button><a class="link-contact" href="https://contate.me/flavia-advogada2">Falar com advogado
-                        especialista
-                        agora</a></button></button>
-            </div> -->
-
-        </section>
-
-        <section class="section-flavia">
-
-
-            <img class="img-flavia" src="./assets/flavia.jpg" alt="img-flavia" />
-
-
-            <div class="sobre-text">
-                <h2>Flávia Fantim</h2>
-                <p>OAB/SP 449.415</p>
-                <p>A Dra. Flávia é a fundadora do escritório Flávia Fantim Advogados Associados, especializado em
-                    aposentadorias, planejamentos, revisões e benefícios previdenciários.</p>
-                <p>Com vasta experiência na área, já ajudou centenas de pessoas a garantirem o recebimento de seus
-                    direitos com a concessão de benefícios previdenciários em todo o Brasil.</p>
-                <p>Conte com uma especialista para te ajudar a planejar sua aposentadoria e garantir o melhor benefício
-                    para você!</p>
-
-                <button class="button-sobre"><a class="link-contact-sobre" href="https://contate.me/flavia-advogada2">Falar
-                        com advogado especialista
-                        agora</a></button></button>
-            </div>
-
-        </section>
-        <footer>
-
-              
-                    <img class="img-logo-footer" src="./assets/logo-img.png"/>
-             
-                
-
-                <div class="texto-footer">
-                    <h2>Contatos</h2>
-                    <p><img class="img-contatos" src="./assets/telefone.png"/>(14) 99855-1057</p>
-                    <p><img class="img-contatos" src="./assets/email.png"/> flaviafantim@adv.oabsp.org.br</p>
-                    <p><img class="img-contatos" src="./assets/endereco.png"> Av. Francisco Canhos, 630A - Jaú/SP</p>
-                    <div class="social">
-                        <a href="https://contate.me/flavia-advogada2"><img src="./assets/whtas.png" alt="img-whats" /></a>
-                        <a href="https://www.instagram.com/adv.flaviafantim/"><img src="./assets/instagram.png" alt="img-instagram"/></a>
-                    </div>
-                </div>
-            
-
-            
-            <!-- <div class="social-footer">
-
-            </div> -->
-
-
-        </footer>
+    <div class="hero-credencial">
+      <div class="credencial-item">
+        <strong>+500</strong>
+        <span>Clientes atendidos</span>
+      </div>
+      <div class="credencial-divider"></div>
+      <div class="credencial-item">
+        <strong>2</strong>
+        <span>Áreas de atuação</span>
+      </div>
+      <div class="credencial-divider"></div>
+      <div class="credencial-item">
+        <strong>Todo</strong>
+        <span>o Brasil</span>
+      </div>
     </div>
-</body>
 
-</html>
+  </header>
+
+
+  <!-- ══════════════════════════════════════
+       ÁREAS DE ATUAÇÃO
+  ══════════════════════════════════════ -->
+  <section class="section-areas">
+    <div class="section-title">
+      <span class="eyebrow">Especialidades</span>
+      <h2>Áreas em que podemos lhe ajudar</h2>
+      <p>Atendimento humanizado e especializado para garantir os seus direitos.</p>
+    </div>
+
+    <div class="areas-grid">
+
+      <!-- Família -->
+      <div class="area-block">
+        <div class="area-block-title">
+          <div class="area-icon-circle">
+            <!-- ícone família -->
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="19" cy="9" r="2"/><path d="M23 21v-1a3 3 0 0 0-3-3h-1"/></svg>
+          </div>
+          <h3>Direito de Família</h3>
+        </div>
+        <ul class="area-services">
+          <li>Divórcio consensual e litigioso</li>
+          <li>Guarda de filhos e regulamentação de visitas</li>
+          <li>Pensão alimentícia — fixação e revisão</li>
+          <li>Reconhecimento e dissolução de união estável</li>
+          <li>Inventário e partilha de bens</li>
+          <li>Adoção</li>
+        </ul>
+      </div>
+
+      <!-- Previdenciário -->
+      <div class="area-block">
+        <div class="area-block-title">
+          <div class="area-icon-circle">
+            <!-- ícone previdenciário -->
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <h3>Direito Previdenciário</h3>
+        </div>
+        <ul class="area-services">
+          <li>Aposentadorias (por idade, tempo e especial)</li>
+          <li>Auxílio-doença e auxílio-acidente</li>
+          <li>Pensão por morte</li>
+          <li>BCP/LOAS — Benefício ao Idoso e Deficiente</li>
+          <li>Auxílio-reclusão</li>
+          <li>Revisões de benefícios e planejamento previdenciário</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       SOBRE A DRA. FLÁVIA
+  ══════════════════════════════════════ -->
+  <section class="section-sobre">
+    <div class="sobre-inner">
+
+      <div class="sobre-img-wrap">
+        <!-- Troque pelo caminho da foto -->
+        <img src="./assets/maressa3.jpeg" alt="Dra. Maressa Hadassa" />
+      </div>
+
+      <div class="sobre-text">
+        <span class="eyebrow">Conheça a advogada</span>
+        <h2>Maressa Hadassa</h2>
+        <p class="sobre-oab">OAB/SP 449.415</p>
+
+        <p>A Dra. Maressa é fundadora do escritório Maressa Hadassa Advogados Associados, especializado em Direito de Família e Previdenciário.</p>
+
+        <p>Com vasta experiência, já ajudou centenas de pessoas em todo o Brasil a garantirem seus direitos — seja na conquista de benefícios previdenciários, seja na resolução de questões familiares delicadas.</p>
+
+        <p>Atendimento humanizado, estratégico e com resultados. Conte com uma especialista ao seu lado.</p>
+
+        <a class="btn-cta" href="https://contate.me/flavia-advogada2">
+          Falar com a Dra. Maressa agora
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       DEPOIMENTOS
+  ══════════════════════════════════════ -->
+  <section class="section-depoimentos">
+    <div class="section-title">
+      <span class="eyebrow">Depoimentos</span>
+      <h2>O que dizem nossos clientes</h2>
+    </div>
+
+    <div class="depo-grid">
+
+      <div class="depo-card">
+        <p>A Dra. Maressa me ajudou a conseguir minha aposentadoria após anos de negativas no INSS. Profissional incrível, atenciosa e muito competente!</p>
+        <div class="depo-author">
+          <div class="depo-avatar">M</div>
+          <div class="depo-author-info">
+            <strong>Maria Aparecida</strong>
+            <span>Aposentadoria por tempo de contribuição</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="depo-card">
+        <p>Passei por um divórcio muito difícil e a Dra. Maressa foi fundamental. Conseguimos a guarda dos meus filhos e a pensão alimentícia justa. Gratidão!</p>
+        <div class="depo-author">
+          <div class="depo-avatar">C</div>
+          <div class="depo-author-info">
+            <strong>Carlos Eduardo</strong>
+            <span>Guarda compartilhada e pensão</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="depo-card">
+        <p>Excelente atendimento! Conseguiu meu BCP/LOAS de forma rápida. Me explicou tudo com clareza e me deu toda a segurança que eu precisava. Recomendo!</p>
+        <div class="depo-author">
+          <div class="depo-avatar">A</div>
+          <div class="depo-author-info">
+            <strong>Ana Paula</strong>
+            <span>BCP — Benefício de Prestação Continuada</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer>
+
+    <div class="footer-logo">
+      <img src="./assets/logoMaressa.png" alt="Maressa Hadassa Advogada" />
+      <p>Maressa Hadassa · Advogada</p>
+    </div>
+
+    <div class="footer-contatos">
+      <h3>Contatos</h3>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z"/></svg>
+          (14) 99292-4342
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Maressahadassa@adv.oabdf.org.br
+        </li>
+              </ul>
+
+      <div class="footer-social">
+        <!-- WhatsApp -->
+        <a href="https://contate.me/flavia-advogada2" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5 8.5 8.5 0 0 1 8.5 8.5z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/maressa.hadassa/" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.4a4 4 0 1 1-4.9-3.9 4 4 0 0 1 4.9 3.9z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </footer>
+
+  <div class="footer-bottom">
+    <p>© 2025 Maressa Hadassa Advogados Associados · OAB/DF 86.333 · Todos os direitos reservados.</p>
+  </div>
+
+</body>
+</html> 
